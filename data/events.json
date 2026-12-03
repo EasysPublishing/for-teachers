@@ -1,0 +1,70 @@
+[
+  {
+    "id": "autocad-10th",
+    "title": "Do it! 오토캐드 10주년 기념 이벤트",
+    "bannerSub": "축하 메시지 남기고 선물 받기 · ~6/30",
+    "period": "인스타그램 이벤트 ~ 2026년 6월 30일",
+    "cover": "https://image.aladin.co.kr/product/39469/97/cover200/k942139318_1.jpg",
+    "link": "https://www.instagram.com/p/DZq5z0JEyrP/?img_index=1",
+    "endDate": "2026-07-01",
+    "featured": true
+  },
+  {
+    "id": "frontend-interview-review",
+    "title": "『프런트엔드 면접의 기술』 서평단 모집",
+    "period": "서평단 모집 6/22~7/1 · 20명",
+    "cover": "https://image.yes24.com/goods/191211795/XL",
+    "link": "https://forms.gle/oWJaAjyUfVY5mFne9",
+    "endDate": "2026-07-02",
+    "endedLabel": "완료된 이벤트",
+    "featured": false
+  },
+  {
+    "id": "spring-ai-zoom",
+    "title": "『Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문』 저자 줌 강연",
+    "period": "7/16(목) 저녁 7:30 · 온라인 무료",
+    "cover": "https://image.aladin.co.kr/product/39539/7/cover200/k802139744_1.jpg",
+    "link": "https://forms.gle/SurdKL72bNhWKQN28",
+    "endDate": "2026-07-17",
+    "endedLabel": "종료된 강연",
+    "featured": false
+  },
+  {
+    "id": "gemini-zoom",
+    "title": "『된다! 하루 만에 끝내는 제미나이 활용법』 저자 줌 특강",
+    "period": "9/3(목) 저녁 8시 · 온라인 무료",
+    "cover": "https://image.aladin.co.kr/product/39831/34/cover200/k412130819_1.jpg",
+    "link": "https://forms.gle/wfZqSXdZNZU8DYcS7",
+    "endDate": "2026-09-04",
+    "endedLabel": "종료된 강연",
+    "featured": false
+  },
+  {
+    "id": "gemini-mock-exam",
+    "title": "『된다! 하루 만에 끝내는 제미나이 활용법』 모의고사 이벤트",
+    "period": "~9/10 · 참여 시 프롬프트 가이드 PDF 증정",
+    "cover": "https://image.aladin.co.kr/product/39831/34/cover200/k412130819_1.jpg",
+    "link": "https://www.instagram.com/p/Dc0fkbSlebX/?img_index=1",
+    "endDate": "2026-09-11",
+    "endedLabel": "종료된 이벤트",
+    "featured": false
+  },
+  {
+    "id": "excel-7days-review",
+    "title": "『된다! 7일 실무 엑셀』(전면 개정판) 서평단 모집",
+    "period": "서평단 모집 8/28~9/6 · 20명",
+    "cover": "https://image.aladin.co.kr/product/39999/82/cover200/k652130033_2.jpg",
+    "link": "https://forms.gle/1TYZnveiy75dGu5q7",
+    "endDate": "2026-09-07",
+    "endedLabel": "완료된 이벤트",
+    "featured": false
+  },
+  {
+    "id": "claude-code-it-brand-fair",
+    "title": "『Do it! 바이브 코딩 + 클로드 코드』 출간 기념 이지스퍼블리싱 IT브랜드전",
+    "period": "이벤트 대상 도서 구매 시 ‘데스크 오거나이저’ 증정 (포인트 차감, 한정수량)",
+    "cover": "https://image.yes24.com/goods/196628574/L",
+    "link": "https://event.yes24.com/template?EventNo=276844",
+    "endedLabel": "종료된 이벤트"
+  }
+]
