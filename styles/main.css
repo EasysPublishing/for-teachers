@@ -139,7 +139,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 .section { margin-bottom: 100px; }
 .section-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 40px;
                   padding-bottom: 10px; border-bottom: 1px solid var(--color-border-light); }
-.section-header h2 { font-family: var(--font-heading); font-size: 30px; font-weight: 400; letter-spacing: -.04em; word-break: keep-all; }
+.section-header h2 { font-family: var(--font-heading); font-size: 20px; font-weight: 400; letter-spacing: -.04em; word-break: keep-all; }
 .section-count { font-size: 14px; color: var(--color-text-muted); font-weight: 400; white-space: nowrap; }
 
 /* 도서 카드 — 박스 없이 표지(테두리선)와 제목만 */
@@ -157,7 +157,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
              font-size: 12px; font-weight: 500; line-height: 21px; pointer-events: none; }
 .card img { width: 100%; max-width: var(--cover-max); aspect-ratio: 116 / 164; height: auto; object-fit: cover; border-radius: 0;
             border: 1px solid var(--color-cover-border); box-shadow: none; margin-bottom: 12px; flex-shrink: 0; }
-.card-title { width: 100%; max-width: var(--cover-max); font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: .02em; color: var(--color-text);
+.card-title { width: 100%; max-width: var(--cover-max); font-size: 16px; font-weight: 500; line-height: 1.35; letter-spacing: .02em; color: var(--color-text);
               word-break: keep-all; overflow-wrap: break-word; min-height: 65px; }
 
 .no-result { text-align: left; color: var(--color-text-muted); padding: 24px 0 60px; font-size: 16px; display: none; }
