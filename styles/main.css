@@ -167,9 +167,9 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
                   z-index: 100; align-items: center; justify-content: center; }
 #modal-overlay.open { display: flex; }
 #modal-box { background: var(--color-surface); border: 1px solid var(--color-text); border-radius: 0;
-              padding: 28px 32px; min-width: 300px; max-width: 440px; width: 90%; box-shadow: none;
+              padding: 28px 32px; min-width: 300px; max-width: 440px; width: 90%; box-shadow: none; position: relative;
               max-height: 86vh; overflow-y: auto; }
-#modal-box h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; margin-bottom: 14px; line-height: 1.25; }
+#modal-box h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; margin-bottom: 14px; line-height: 1.25; padding-right: 28px; }
 #modal-desc { font-size: 14px; line-height: 1.65; color: var(--color-text-muted);
               margin-bottom: 20px; white-space: pre-line;
               max-height: 38vh; overflow-y: auto; }
@@ -178,12 +178,18 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
               font-size: 15px; font-weight: 400; cursor: pointer; margin-bottom: 10px;
               text-decoration: none; color: var(--color-text); transition: background .15s, color .15s; }
 .store-btn:hover { background: var(--color-hover-dark); color: #fff; text-decoration: none; }
+/* 세 버튼의 다운로드 아이콘이 같은 세로선에 오도록 시작 위치를 고정 */
+#modal-box .store-btn { justify-content: flex-start; padding-left: max(16px, calc(50% - 64px)); padding-right: 8px; }
+@media (max-width: 360px) { #modal-box .store-btn { padding-left: calc(50% - 84px); gap: 8px; } }
+.icon-download { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2;
+                  stroke-linecap: round; stroke-linejoin: round; }
 .store-btn.preview { margin-top: 4px; border-style: dashed; }
 .store-btn.preview:hover { border-style: solid; }
 .store-btn.disabled { color: #a3a7a3; border-color: var(--color-border-light); cursor: default; pointer-events: none; }
-.modal-close { width: 100%; padding: 10px; border: none; background: transparent; color: var(--color-text-muted);
-                font-size: 14px; cursor: pointer; margin-top: 4px; }
-.modal-close:hover { color: var(--color-text); text-decoration: underline; }
+.modal-x { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: none; background: none;
+           display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); cursor: pointer; }
+.modal-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+.modal-x:hover { color: var(--color-text); }
 
 /* 이벤트 탭 버튼 */
 .series-btn-event.active { color: var(--color-text); }
@@ -214,11 +220,8 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 #popup-box { position: relative; background: var(--color-surface); border: 1px solid var(--color-text);
              border-radius: 0; padding: 34px 30px 22px; width: 100%; max-width: 360px; text-align: center;
              box-shadow: none; }
-.popup-x { position: absolute; top: 12px; right: 14px; border: none; background: none;
-           font-size: 24px; line-height: 1; color: var(--color-text-muted); cursor: pointer; padding: 4px; }
-.popup-x:hover { color: var(--color-text); }
-.popup-emoji { font-size: 40px; margin-bottom: 8px; }
-#popup-box h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 400; line-height: 1.3; margin-bottom: 12px; text-wrap: balance; }
+.popup-bubble { display: block; width: 52px; height: auto; margin: 0 auto 14px; fill: #3c1e1e; } /* 카카오톡 느낌의 갈색 말풍선 */
+#popup-box h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 400; line-height: 1.3; margin-bottom: 12px; text-wrap: balance; word-break: keep-all; }
 @media (max-width: 400px) { #popup-box h3 { font-size: 18px; } }
 #popup-text { font-size: 15px; line-height: 1.65; color: var(--color-text-muted);
               margin-bottom: 22px; white-space: pre-line; word-break: keep-all; }
@@ -226,7 +229,6 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
               padding: 13px 16px; border-radius: 0; background: #fee500; color: #191600;
               border: 1px solid var(--color-text);
               font-size: 15px; font-weight: 500; text-decoration: none; transition: filter .15s; }
-.popup-join::before { content: "💬"; font-size: 16px; }
 .popup-join:hover { filter: brightness(.96); text-decoration: none; }
 .popup-dismiss { width: 100%; margin-top: 12px; padding: 8px; border: none; background: none;
                  font-size: 13px; color: var(--color-text-muted); cursor: pointer; }

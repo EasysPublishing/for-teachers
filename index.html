@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap">
-<link rel="stylesheet" href="styles/main.css?v=20261204zh">
+<link rel="stylesheet" href="styles/main.css?v=20261204zn">
 </head>
 <body>
 <div class="layout">
@@ -78,20 +78,20 @@
 <!-- 자료 선택 모달 -->
 <div id="modal-overlay">
   <div id="modal-box">
+    <button type="button" class="modal-x" id="modal-close" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
     <h3 id="modal-title"></h3>
     <p id="modal-desc"></p>
     <a id="btn-practice" class="store-btn" target="_blank" rel="noopener"></a>
     <a id="btn-lecture" class="store-btn" target="_blank" rel="noopener"></a>
     <a id="btn-info" class="store-btn" target="_blank" rel="noopener"></a>
-    <button class="modal-close" id="modal-close">닫기</button>
   </div>
 </div>
 
 <!-- 교강사 카톡방 안내 팝업 -->
 <div id="popup-overlay">
   <div id="popup-box">
-    <button class="popup-x" id="popup-x" aria-label="닫기">&times;</button>
-    <div class="popup-emoji" id="popup-emoji"></div>
+    <button type="button" class="modal-x" id="popup-x" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+    <svg class="popup-bubble" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 3C15.4 3 2 13.5 2 26.4c0 8.3 5.5 15.5 13.8 19.7L12.6 55l12.1-6.5c2.4.4 4.8.6 7.3.6 16.6 0 30-10.2 30-22.7S48.6 3 32 3z"/></svg>
     <h3 id="popup-title"></h3>
     <p id="popup-text"></p>
     <a id="popup-link" class="popup-join" target="_blank" rel="noopener"></a>
@@ -102,6 +102,6 @@
 <!-- 맨 위로 -->
 <button type="button" id="back-to-top" aria-label="맨 위로 이동">↑ Top</button>
 
-<script src="scripts/app.js?v=20261204j"></script>
+<script src="scripts/app.js?v=20261204l"></script>
 </body>
 </html>

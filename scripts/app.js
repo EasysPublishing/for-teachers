@@ -487,6 +487,9 @@
   }
 
   // ===== 모달 =====
+  // 자료 버튼 왼쪽의 다운로드 아이콘
+  const DOWNLOAD_ICON = '<svg class="icon-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>';
+
   function openModal(book) {
     setText(document.getElementById('modal-title'), book.title);
     const $desc = document.getElementById('modal-desc');
@@ -494,13 +497,14 @@
     else { $desc.textContent = ''; $desc.style.display = 'none'; }
     const setBtn = (id, label, url) => {
       const btn = document.getElementById(id);
-      btn.textContent = url ? label : `${label} (준비 중)`;
+      btn.innerHTML = DOWNLOAD_ICON;
+      btn.append(url ? label : `${label} (준비 중)`);
       btn.classList.toggle('disabled', !url);
       if (url) btn.href = url; else btn.removeAttribute('href');
     };
-    setBtn('btn-practice', '💻 실습 자료', book.practice);
-    setBtn('btn-lecture', '🧑‍🏫 강의 자료', book.lecture);
-    setBtn('btn-info', '📄 판권/목차/표지', book.info);
+    setBtn('btn-practice', '실습 자료', book.practice);
+    setBtn('btn-lecture', '강의 자료', book.lecture);
+    setBtn('btn-info', '판권/목차/표지', book.info);
     $overlay.classList.add('open');
   }
   function closeModal() { $overlay.classList.remove('open'); }
@@ -514,7 +518,6 @@
   if (popup && popup.enabled && popup.link && popup.link.indexOf('REPLACE_ME') === -1
       && localStorage.getItem(POPUP_KEY) !== todayStr) {
     const $po = document.getElementById('popup-overlay');
-    document.getElementById('popup-emoji').textContent = popup.emoji || '💬';
     document.getElementById('popup-title').textContent = popup.title || '';
     document.getElementById('popup-text').textContent = popup.text || '';
     const $pl = document.getElementById('popup-link');
