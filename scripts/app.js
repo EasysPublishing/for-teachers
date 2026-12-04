@@ -37,7 +37,8 @@
         const head = (rows.shift() || []).map(h => h.replace(/\s+/g, ''));
         const col = word => head.findIndex(h => h.includes(word));
         const c = { series: col('시리즈'), cat: col('분야'), title: col('도서명'), date: col('출간일'),
-                    show: col('노출'), practice: col('실습'), lecture: col('강의'), info: col('판권') };
+                    show: col('노출'), practice: col('실습'), lecture: col('강의'), info: col('판권'),
+                    cover: col('표지이미지'), desc: col('소개'), newCat: col('새분야승인') };
         if (c.title < 0 || c.practice < 0) continue;
         const get = (r, i) => (i < 0 ? '' : (r[i] || '').trim());
         return rows.map(r => Object.fromEntries(Object.entries(c).map(([k, i]) => [k, get(r, i)])))
@@ -52,26 +53,43 @@
   const sheet = await loadSheet();
   const hidden = new Set();
   const SERIES = { 'Do it!': 'doit', '된다!': 'doenda', '단행본': 'standalone' };
+  // '2026.12.4'처럼 적어도 '2026-12-04'로 통일
+  const toDate = v => {
+    const m = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(v);
+    return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : v;
+  };
+  const link = v => (/^https?:\/\//i.test(v) ? v : '');
+  const added = []; // 시트에만 새로 추가한 책
   sheet.forEach(r => {
     const id = bookKey(r.title);
     if (r.show.toUpperCase() === 'N') { hidden.add(id); return; }
-    const isNew = !books[id];
-    const book = books[id] || (books[id] = { title: r.title, cover: '', description: '' });
-    if (r.date) book.date = r.date;
-    const link = v => (/^https?:\/\//i.test(v) ? v : '');
+    if (!books[id]) {
+      books[id] = { title: r.title, cover: '', description: '' };
+      added.push({ id, r });
+    }
+    const book = books[id];
+    if (r.date) book.date = toDate(r.date);
+    if (link(r.cover)) book.cover = r.cover;
+    if (r.desc) book.description = r.desc;
     book.practice = link(r.practice);
     book.lecture = link(r.lecture);
     book.info = link(r.info);
-    // 시트에만 새로 추가한 책은 해당 시리즈·분야에 넣기
+  });
+  // 새 책은 해당 시리즈·분야 맨 앞에 시트에 적은 순서대로. 분야가 여러 개면 '/'로 구분
+  added.reverse().forEach(({ id, r }) => {
     const series = SERIES[r.series];
-    if (isNew && series === 'standalone') catalog.standalone.unshift(id);
-    else if (isNew && series) {
-      let cat = catalog[series].find(x => x.name === r.cat.split('/')[0]);
-      if (!cat) {
-        cat = { id: r.cat || '기타', name: r.cat || '기타', books: [] };
-        catalog[series].push(cat);
-      }
-      cat.books.unshift(id);
+    if (series === 'standalone') catalog.standalone.unshift(id);
+    else if (series) {
+      (r.cat || '기타').split('/').map(n => n.trim()).filter(Boolean).forEach(name => {
+        let cat = catalog[series].find(x => x.name === name);
+        if (!cat) {
+          // 없는 분야는 오타일 수 있으므로 시트에서 '새 분야 승인'이 Y일 때만 만듦
+          if (r.newCat.toUpperCase() !== 'Y') return;
+          cat = { id: name, name, books: [] };
+          catalog[series].push(cat);
+        }
+        cat.books.unshift(id);
+      });
     }
   });
   catalog.standalone = catalog.standalone.filter(id => !hidden.has(id));
