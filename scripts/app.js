@@ -297,6 +297,7 @@
       btn.classList.toggle('active', btn.dataset.series === series);
     });
     const $searchWrap = document.querySelector('.search-wrap');
+    document.getElementById('guide-bar').style.display = series === 'event' ? 'none' : '';
     if (series === 'event') {
       $filters.style.display = 'none';
       if ($searchWrap) $searchWrap.style.display = 'none';

@@ -54,7 +54,7 @@ a:hover { text-decoration: underline; }
 
 /* 헤더 — 큰 세리프 제목 */
 header { background: transparent; color: var(--color-text); padding: 0 0 28px; }
-header h1 { font-family: var(--font-heading); font-size: 32px; font-weight: 800; line-height: 1.2; }
+header h1 { font-family: var(--font-heading); font-size: 32px; font-weight: 800; line-height: 1.2; word-break: keep-all; }
 header h1 .brand { color: var(--color-accent); display: block; transition: color .15s; }
 header h1:hover .brand { color: var(--color-accent-hover); }
 header h1 .line { display: block; }
@@ -79,6 +79,11 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 .filter-btn:hover { background: var(--color-hover-bg); }
 .filter-btn.active { background: var(--color-accent); color: var(--color-accent-contrast); border-color: var(--color-accent); }
 .filter-btn.active:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+
+/* 자료 받는 방법 안내 띠 — 분류 버튼 아래, 첫 분류 제목 위 */
+.guide-bar { box-sizing: border-box; width: fit-content; max-width: 100%; padding: 10px 16px; margin-bottom: 36px;
+             background: rgba(255,255,255,0.45); border-left: 3px solid var(--color-accent);
+             font-size: 14px; line-height: 1.5; word-break: keep-all; }
 
 .content { padding: 36px 40px 28px; }
 .search-wrap { margin-bottom: 24px; }
@@ -206,7 +211,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
   .sidebar { display: contents; }
   header { padding: 24px 24px 24px; }
   header h1 { font-size: 28px; }
-  header h1 .brand, header h1 .line { display: inline; }
+  header h1 .line { display: inline; }
   .series-tabs { flex-direction: row; align-items: stretch; gap: 8px; padding: 0 24px;
                  background: var(--color-bg); border-bottom: 1px solid var(--color-border-light);
                  position: sticky; top: 0; z-index: 20;
@@ -216,6 +221,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
   .filters { max-width: none; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin-bottom: 28px; }
   .filters::-webkit-scrollbar { display: none; }
   .filter-btn { flex-shrink: 0; }
+  .guide-bar { margin-bottom: 28px; }
   .content { padding: 28px 24px; }
   :root { --cols: 3; --card-gap: 16px; }
   .card-grid { gap: 36px var(--card-gap); }
