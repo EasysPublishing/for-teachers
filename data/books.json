@@ -1506,5 +1506,15 @@
       "yes24": "https://www.yes24.com/Product/Goods/103308060",
       "kyobo": "https://product.kyobobook.co.kr/detail/S000001818024"
     }
+  },
+  "Doit!리액트로웹앱만들기with타입스크립트": {
+    "title": "Do it! 리액트로 웹앱 만들기 with 타입스크립트",
+    "date": "2024-03-30",
+    "addedAt": "2026-12-04",
+    "description": "리액트+익스프레스+몽고DB로 싱글 페이지 애플리케이션과 API 서버를 만들어 보는 리액트 전문서입니다. 온라인 서점에서는 판매되고 있지 않은 도서이니, 교재로 쓰실 경우 출판사로 연락주세요.",
+    "cover": "https://image.yes24.com/goods/125567157/XL",
+    "practice": "https://drive.google.com/file/d/1MkWeFHQ_1seWI8C1yOArB_IbnXKeuYoX/view",
+    "lecture": "https://drive.google.com/drive/folders/1yJ9qzc7kiHezsMbo3vkQ8fpFhutnNdv-",
+    "info": "https://drive.google.com/drive/folders/172GUaD7-92QUuLmZVv9PkQh5I3TTZe6X"
   }
 }

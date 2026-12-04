@@ -83,7 +83,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 /* 자료 받는 방법 안내 띠 — 분류 버튼 아래, 첫 분류 제목 위 */
 .guide-bar { box-sizing: border-box; width: fit-content; max-width: 100%; padding: 10px 16px; margin-bottom: 36px;
              background: rgba(255,255,255,0.45); border-left: 3px solid var(--color-accent);
-             font-size: 14px; line-height: 1.5; word-break: keep-all; }
+             font-size: 14px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 
 .content { padding: 36px 40px 28px; }
 .search-wrap { margin-bottom: 24px; }
