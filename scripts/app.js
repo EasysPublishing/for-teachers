@@ -139,7 +139,7 @@
 
     const title = document.createElement('div');
     title.className = 'card-title';
-    setText(title, book.title);
+    setText(title, book.title.replace(/\+/g, '+\u200B'));  // 좁은 카드에서 + 뒤 줄바꿈 허용
 
     card.append(img, title);
     if (isNewBook(book)) {
@@ -397,7 +397,6 @@
       btn.classList.toggle('active', btn.dataset.series === series);
     });
     const $searchWrap = document.querySelector('.search-wrap');
-    document.getElementById('guide-bar').style.display = series === 'event' ? 'none' : '';
     if (series === 'event') {
       document.getElementById('rm-title').hidden = true;
       document.getElementById('rm-view').hidden = true;

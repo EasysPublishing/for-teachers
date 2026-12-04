@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap">
-<link rel="stylesheet" href="styles/main.css?v=20261204u">
+<link rel="stylesheet" href="styles/main.css?v=20261204za">
 </head>
 <body>
 <div class="layout">
@@ -22,6 +22,14 @@
   <h1><span class="line">교강사를 위한</span> <span class="brand">이지스퍼블리싱</span> <span class="phrase">교재 가이드</span></h1>
   <p><span id="as-of">2026년 12월</span> 기준</p>
 </header>
+
+<!-- 이용 안내 -->
+<div class="side-guide">
+  <div class="side-guide-box">
+    <strong>이용 안내</strong>
+    <p>도서 표지를 클릭하면 강의·실습 자료를 내려받을 수 있습니다.</p>
+  </div>
+</div>
 
 <!-- 시리즈 탭 -->
 <div class="series-tabs" id="series-tabs">
@@ -32,6 +40,14 @@
   <a class="series-btn" href="https://it-book-catalog.easyspub.co.kr/news/" target="_blank" rel="noopener" style="text-decoration:none;display:none">뉴스</a>
   <button class="series-btn series-btn-event" data-series="event" style="display:none">이벤트</button>
   <a class="series-btn" href="https://www.easyspub.co.kr/72_Menu/BoardWrite/PUB" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">샘플 도서 요청</a>
+</div>
+
+<!-- 문의처 (PC: 사이드바 맨 아래, 모바일: 화면 맨 아래) -->
+<div class="side-contact">
+  <strong>교재 및 강의 자료 문의</strong>
+  <p>김요한 과장</p>
+  <a href="tel:010-4732-1482">010-4732-1482</a>
+  <a href="mailto:john.v.kim@easyspub.co.kr">john.v.kim@easyspub.co.kr</a>
 </div>
 
 </aside>
@@ -50,9 +66,6 @@
 
   <!-- 카테고리 필터 (동적 생성) -->
   <div class="filters" id="filters"></div>
-
-  <!-- 자료 받는 방법 안내 (이벤트 탭에서만 숨김) -->
-  <p class="guide-bar" id="guide-bar">도서 표지를 클릭하시면 실습 자료, 강의 자료 등을 내려받으실 수 있습니다.<br>그 밖의 문의 사항은 담당자 김요한 과장(<span style="white-space:nowrap">010-4732-1482</span>, john.v.kim@easyspub.co.kr)에게 연락해 주세요.</p>
 
   <!-- 컨텐츠 (동적 렌더) -->
   <div id="series-content"></div>
@@ -89,6 +102,6 @@
 <!-- 맨 위로 -->
 <button type="button" id="back-to-top" aria-label="맨 위로 이동">↑ Top</button>
 
-<script src="scripts/app.js?v=20261204g"></script>
+<script src="scripts/app.js?v=20261204i"></script>
 </body>
 </html>
