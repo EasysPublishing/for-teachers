@@ -5,9 +5,9 @@
   --color-accent-hover: #be0808; /* 마우스를 올렸을 때의 밝은 붉은색 */
   --color-accent-contrast: #fff;
 
-  /* 연한 회색 바탕 + 먹색 글자 (흰 표지와 배경이 구분되도록 완전 흰색은 피함) */
-  --color-bg: #cccccc;
-  --color-surface: #f6f5f3;
+  /* 연한 회베이지 바탕 + 먹색 글자 (흰 표지와 배경이 구분되도록 완전 흰색은 피함) */
+  --color-bg: #f1eee8;
+  --color-surface: #fbfaf8;
   --color-text: #1e2a24;
   --color-text-muted: #4d554e;
   --color-border: rgba(30,42,36,.32);
@@ -16,7 +16,7 @@
   --color-lemon: #fff1a0; /* '최신간' 탭 바탕색 */
   --color-hover-dark: #3d3f3e; /* 서점 버튼 등 마우스를 올렸을 때의 어두운 회색 */
   --color-cover-border: rgba(30,42,36,.2); /* 표지·포스터 테두리: 있다는 것만 인지될 정도로 연하게 */
-  --color-overlay: rgba(204,204,204,.86);
+  --color-overlay: rgba(241,238,232,.86);
 
   /* 카드 그리드: 열 수·표지 폭·간격. 카테고리 필터 박스의 최대 폭도 이 값으로 표지 열과 맞춤 */
   --cols: 6;
@@ -64,7 +64,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 
 /* 이용 안내(제목 아래)와 문의처(사이드바 맨 아래) */
 .side-guide { margin-bottom: 24px; }
-.side-guide-box { padding: 12px 14px; background: rgba(255,255,255,0.45);
+.side-guide-box { padding: 12px 14px; background: rgba(255,255,255,0.75);
                   font-size: 13px; line-height: 1.55; color: var(--color-text-muted); word-break: keep-all; }
 .side-guide strong { display: block; font-size: 13px; color: var(--color-text); margin-bottom: 4px; }
 .side-contact { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--color-border-light);
@@ -101,7 +101,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 .rm-view[hidden] { display: none; }
 .rm-view .filter-btn { min-width: 88px; padding: 8px 18px; border-color: var(--color-text); }
 .rm-view .filter-btn.active { background: var(--color-text); border-color: var(--color-text); color: #fff; }
-.rm-panel { background: rgba(255,255,255,0.45); padding: 18px 20px 20px; margin-bottom: 20px; max-width: 986px; }
+.rm-panel { background: rgba(255,255,255,0.75); padding: 18px 20px 20px; margin-bottom: 20px; max-width: 986px; }
 .rm-panel h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 .rm-panel h4 { font-size: 14px; font-weight: 700; padding-bottom: 8px; margin-bottom: 24px; border-bottom: 2px solid var(--color-accent); }
 .rm-tracks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
