@@ -6,17 +6,17 @@
   --color-accent-contrast: #fff;
 
   /* 연한 회색 바탕 + 먹색 글자 (흰 표지와 배경이 구분되도록 완전 흰색은 피함) */
-  --color-bg: #e8e8e8;
+  --color-bg: #cccccc;
   --color-surface: #f6f5f3;
   --color-text: #1e2a24;
-  --color-text-muted: #616a63;
+  --color-text-muted: #4d554e;
   --color-border: rgba(30,42,36,.32);
   --color-border-light: rgba(30,42,36,.14);
   --color-hover-bg: rgba(30,42,36,.07);
   --color-lemon: #fff1a0; /* '최신간' 탭 바탕색 */
   --color-hover-dark: #3d3f3e; /* 서점 버튼 등 마우스를 올렸을 때의 어두운 회색 */
   --color-cover-border: rgba(30,42,36,.2); /* 표지·포스터 테두리: 있다는 것만 인지될 정도로 연하게 */
-  --color-overlay: rgba(232,232,232,.86);
+  --color-overlay: rgba(204,204,204,.86);
 
   /* 카드 그리드: 열 수·표지 폭·간격. 카테고리 필터 박스의 최대 폭도 이 값으로 표지 열과 맞춤 */
   --cols: 6;
@@ -57,6 +57,7 @@ header { background: transparent; color: var(--color-text); padding: 0 0 28px; }
 header h1 { font-family: var(--font-heading); font-size: 32px; font-weight: 800; line-height: 1.2; }
 header h1 .brand { color: var(--color-accent); display: block; transition: color .15s; }
 header h1:hover .brand { color: var(--color-accent-hover); }
+header h1 .line { display: block; }
 header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; }
 
 /* 시리즈 탭 — 세로 메뉴, 선택 항목만 밑줄 */
@@ -205,7 +206,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
   .sidebar { display: contents; }
   header { padding: 24px 24px 24px; }
   header h1 { font-size: 28px; }
-  header h1 .brand { display: inline; }
+  header h1 .brand, header h1 .line { display: inline; }
   .series-tabs { flex-direction: row; align-items: stretch; gap: 8px; padding: 0 24px;
                  background: var(--color-bg); border-bottom: 1px solid var(--color-border-light);
                  position: sticky; top: 0; z-index: 20;
