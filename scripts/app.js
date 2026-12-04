@@ -1,9 +1,10 @@
 (async () => {
-  const [books, catalog, events, popup] = await Promise.all([
+  const [books, catalog, events, popup, roadmap] = await Promise.all([
     fetch('data/books.json').then(r => r.json()),
     fetch('data/catalog.json').then(r => r.json()),
     fetch('data/events.json').then(r => r.json()).catch(() => []),
-    fetch('data/popup.json').then(r => r.json()).catch(() => null)
+    fetch('data/popup.json').then(r => r.json()).catch(() => null),
+    fetch('data/roadmap.json').then(r => r.json()).catch(() => null)
   ]);
 
   // ===== 구글 시트 읽기 (실패하면 data/sheet.csv 저장본 사용) =====
@@ -288,6 +289,90 @@
     }
   }
 
+  // ===== 로드맵 (구성은 data/roadmap.json, 도서 정보·자료 링크는 기존 목록 그대로) =====
+  const rm = { course: 0, track: 0, extraOpen: false };
+
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) setText(node, text);
+    return node;
+  };
+
+  function choiceButton(label, active, onClick) {
+    const btn = el('button', 'filter-btn' + (active ? ' active' : ''), label);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', active);
+    btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  // 항목은 도서명 문자열 또는 { title, optional }. 목록에 없거나 숨긴 책은 건너뜀
+  function roadmapBooks(items, ordered) {
+    const list = el('div', 'rm-books' + (ordered ? ' ordered' : ''));
+    items.forEach(item => {
+      const id = bookKey(item.title || item);
+      const card = !hidden.has(id) && createCard(id);
+      if (!card) return;
+      const title = card.querySelector('.card-title');
+      setText(title, (item.optional ? '(선택) ' : '') + books[id].title.replace(/\+/g, '+\u200B'));
+      list.appendChild(card);
+    });
+    return list;
+  }
+
+  function panel(title, ...children) {
+    const section = el('section', 'rm-panel');
+    if (title) section.appendChild(el('h3', '', title));
+    section.append(...children);
+    return section;
+  }
+
+  function renderRoadmap() {
+    const course = roadmap.courses[rm.course];
+    document.getElementById('rm-title').textContent = `${course.name} 로드맵`;
+
+    $filters.innerHTML = '';
+    $filters.style.display = '';
+    roadmap.courses.forEach((c, i) => $filters.appendChild(choiceButton(c.name, i === rm.course, () => {
+      Object.assign(rm, { course: i, track: 0, extraOpen: false });
+      renderRoadmap();
+    })));
+
+    $content.innerHTML = '';
+    if (course.tracks) {
+      const tabs = el('div', 'rm-tracks');
+      course.tracks.forEach((t, i) => tabs.appendChild(choiceButton(t.name, i === rm.track, () => {
+        rm.track = i;
+        renderRoadmap();
+      })));
+      const track = course.tracks[rm.track];
+      $content.append(
+        panel('1. 공통 기초', roadmapBooks(course.common, course.commonOrdered)),
+        panel('2. 갈래를 고르세요', tabs, roadmapBooks(track.books, track.ordered))
+      );
+    }
+    (course.groups || []).forEach(group => {
+      const stages = el('div', 'rm-stages');
+      group.stages.filter(s => s.books.length).forEach(s => {
+        // 갈래가 달라도 같은 단계는 같은 칸에 오도록 단계 이름으로 위치를 정함
+        const stage = el('div', 'rm-stage rm-col-' + (['입문', '기초 활용', '응용'].indexOf(s.name) + 1));
+        stage.append(el('h4', '', s.name), roadmapBooks(s.books));
+        stages.appendChild(stage);
+      });
+      $content.appendChild(panel(group.name, stages));
+    });
+    if (course.extra && course.extra.length) {
+      const label = `연계 학습 추천 도서 ${course.extra.length}권 ${rm.extraOpen ? '−' : '+'}`;
+      const toggle = el('button', 'rm-toggle', label);
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', rm.extraOpen);
+      toggle.addEventListener('click', () => { rm.extraOpen = !rm.extraOpen; renderRoadmap(); });
+      $content.appendChild(toggle);
+      if (rm.extraOpen) $content.appendChild(panel('', roadmapBooks(course.extra)));
+    }
+  }
+
   // ===== 시리즈 탭 =====
   function setSeries(series) {
     state.series = series;
@@ -299,9 +384,19 @@
     const $searchWrap = document.querySelector('.search-wrap');
     document.getElementById('guide-bar').style.display = series === 'event' ? 'none' : '';
     if (series === 'event') {
+      document.getElementById('rm-title').hidden = true;
       $filters.style.display = 'none';
       if ($searchWrap) $searchWrap.style.display = 'none';
       renderEventContent();
+      $noResult.style.display = 'none';
+      return;
+    }
+    const isRoadmap = series === 'roadmap';
+    document.getElementById('rm-title').hidden = !isRoadmap;
+    $filters.classList.toggle('rm-courses', isRoadmap);
+    if (isRoadmap) {
+      if ($searchWrap) $searchWrap.style.display = 'none';
+      renderRoadmap();
       $noResult.style.display = 'none';
       return;
     }
@@ -447,5 +542,10 @@
   // ===== 초기 렌더 =====
   // 뉴스 페이지 등에서 ?series=doenda 처럼 들어오면 해당 탭으로 시작
   const _qs = new URLSearchParams(location.search).get('series');
-  setSeries(['doit', 'doenda', 'standalone', 'event'].includes(_qs) ? _qs : 'doit');
+  // 로드맵: data/roadmap.json 의 public 이 true 이거나, 테스트 주소(?roadmap=test)일 때만 메뉴 표시
+  const _test = new URLSearchParams(location.search).has('roadmap');
+  const roadmapOn = !!(roadmap && (roadmap.public || _test));
+  if (roadmapOn) $tabs.querySelector('[data-series="roadmap"]').style.display = '';
+  if (roadmapOn && (_test || _qs === 'roadmap')) setSeries('roadmap');
+  else setSeries(['doit', 'doenda', 'standalone', 'event'].includes(_qs) ? _qs : 'doit');
 })();

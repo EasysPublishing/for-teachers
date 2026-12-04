@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이지스퍼블리싱 교강사용 도서 목록</title>
-<meta property="og:title" content="이지스퍼블리싱 교강사용 도서 목록">
+<title>교강사를 위한 이지스퍼블리싱 교재 가이드</title>
+<meta property="og:title" content="교강사를 위한 이지스퍼블리싱 교재 가이드">
 <meta property="og:description" content="교강사님을 위한 실습 자료 · 강의 자료 · 판권/목차/표지">
 <meta property="og:url" content="https://for-teachers.easyspub.co.kr/">
 <meta property="og:type" content="website">
@@ -13,13 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap">
-<link rel="stylesheet" href="styles/main.css?v=20261204j">
+<link rel="stylesheet" href="styles/main.css?v=20261204s">
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
 <header>
-  <h1><span class="brand">이지스퍼블리싱</span> <span class="line">교강사용</span> 도서 목록</h1>
+  <h1><span class="line">교강사를 위한</span> <span class="brand">이지스퍼블리싱</span> <span class="phrase">교재 가이드</span></h1>
   <p><span id="as-of">2026년 12월</span> 기준</p>
 </header>
 
@@ -28,6 +28,7 @@
   <button class="series-btn" data-series="doit"><span class="doit">Do it!</span></button>
   <button class="series-btn" data-series="doenda">된다!</button>
   <button class="series-btn" data-series="standalone">단행본</button>
+  <button class="series-btn" data-series="roadmap" style="display:none">로드맵</button>
   <a class="series-btn" href="https://it-book-catalog.easyspub.co.kr/news/" target="_blank" rel="noopener" style="text-decoration:none;display:none">뉴스</a>
   <button class="series-btn series-btn-event" data-series="event" style="display:none">이벤트</button>
   <a class="series-btn" href="https://www.easyspub.co.kr/72_Menu/BoardWrite/PUB" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">교재 샘플/강의 자료 요청</a>
@@ -40,6 +41,9 @@
   <div class="search-wrap">
     <input type="text" id="search" placeholder="도서명 검색...">
   </div>
+
+  <!-- 로드맵 제목 (로드맵 메뉴에서만 표시) -->
+  <h2 class="rm-title" id="rm-title" hidden></h2>
 
   <!-- 카테고리 필터 (동적 생성) -->
   <div class="filters" id="filters"></div>
@@ -82,6 +86,6 @@
 <!-- 맨 위로 -->
 <button type="button" id="back-to-top" aria-label="맨 위로 이동">↑ Top</button>
 
-<script src="scripts/app.js?v=20261204a"></script>
+<script src="scripts/app.js?v=20261204d"></script>
 </body>
 </html>

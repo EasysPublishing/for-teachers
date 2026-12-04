@@ -57,7 +57,8 @@ header { background: transparent; color: var(--color-text); padding: 0 0 28px; }
 header h1 { font-family: var(--font-heading); font-size: 32px; font-weight: 800; line-height: 1.2; word-break: keep-all; }
 header h1 .brand { color: var(--color-accent); display: block; transition: color .15s; }
 header h1:hover .brand { color: var(--color-accent-hover); }
-header h1 .line { display: block; }
+header h1 .line { display: block; font-size: 19px; font-weight: 600; color: var(--color-text-muted); margin: 0 0 4px; }
+header h1 .line, header h1 .phrase { white-space: nowrap; } /* 좁은 화면에서도 어절 묶음 단위로만 줄바꿈 */
 header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; }
 
 /* 시리즈 탭 — 세로 메뉴, 선택 항목만 밑줄 */
@@ -84,6 +85,35 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 .guide-bar { box-sizing: border-box; width: fit-content; max-width: 100%; padding: 10px 16px; margin-bottom: 36px;
              background: rgba(255,255,255,0.45); border-left: 3px solid var(--color-accent);
              font-size: 14px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ===== 로드맵 ===== */
+.rm-title { font-size: 30px; font-weight: 400; letter-spacing: -.04em; margin-bottom: 20px; word-break: keep-all; }
+.filters.rm-courses { margin-bottom: 20px; }
+.rm-panel { background: rgba(255,255,255,0.45); padding: 18px 20px 20px; margin-bottom: 20px; max-width: 986px; }
+.rm-panel h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.rm-panel h4 { font-size: 14px; font-weight: 700; padding-bottom: 8px; margin-bottom: 24px; border-bottom: 2px solid var(--color-accent); }
+.rm-tracks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+/* 단계 칸은 책 2권 너비(278px)로 고정하고 왼쪽에 모음 */
+.rm-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 278px)); gap: 56px; }
+@media (min-width: 901px) {
+  .rm-stage { grid-row: 1; position: relative; }
+  .rm-col-1 { grid-column: 1; }
+  .rm-col-2 { grid-column: 2; }
+  .rm-col-3 { grid-column: 3; }
+  /* 다음 단계가 있으면 빨간 밑줄 끝을 화살촉(>)으로 */
+  .rm-stage:not(:last-child) h4 { position: relative; }
+  .rm-stage:not(:last-child) h4::after { content: ""; position: absolute; right: 2px; bottom: -6px; width: 10px; height: 10px;
+                                         border: solid var(--color-accent); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+}
+.rm-books { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 30px 18px; }
+.rm-books .card { width: 130px; border: none; font-family: inherit; }
+.rm-books .card-title { font-size: 14px; min-height: 0; overflow-wrap: break-word; }
+.rm-books .badge-new { display: none; } /* 로드맵에는 '최신간' 표시 안 함 */
+.rm-books.ordered .card + .card { margin-left: 26px; }
+.rm-books.ordered .card + .card::before { content: "→"; position: absolute; left: -33px; top: 80px; font-size: 20px; }
+.rm-toggle { display: block; width: 100%; max-width: 986px; text-align: left; padding: 12px 16px; margin-bottom: 20px; background: transparent;
+             border: 1px solid var(--color-border); font-family: var(--font-body); font-size: 14px; color: var(--color-text); cursor: pointer; }
+.rm-toggle:hover { background: var(--color-hover-bg); }
 
 .content { padding: 36px 40px 28px; }
 .search-wrap { margin-bottom: 24px; }
@@ -211,7 +241,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
   .sidebar { display: contents; }
   header { padding: 24px 24px 24px; }
   header h1 { font-size: 28px; }
-  header h1 .line { display: inline; }
+  header h1 .line { font-size: .68em; }
   .series-tabs { flex-direction: row; align-items: stretch; gap: 8px; padding: 0 24px;
                  background: var(--color-bg); border-bottom: 1px solid var(--color-border-light);
                  position: sticky; top: 0; z-index: 20;
@@ -222,6 +252,16 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
   .filters::-webkit-scrollbar { display: none; }
   .filter-btn { flex-shrink: 0; }
   .guide-bar { margin-bottom: 28px; }
+  /* 로드맵: 버튼은 줄바꿈, 단계는 위에서 아래로, 표지 왼쪽·도서명 오른쪽 */
+  .filters.rm-courses { flex-wrap: wrap; overflow: visible; margin-bottom: 20px; }
+  .rm-panel { padding: 16px 14px; }
+  .rm-stages { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rm-books { flex-direction: column; align-items: stretch; gap: 14px; }
+  .rm-books .card { flex-direction: row; align-items: center; gap: 12px; width: 100%; }
+  .rm-books .card img { width: 64px; margin-bottom: 0; }
+  .rm-books .card-title { flex: 1; width: auto; max-width: none; min-width: 0; }
+  .rm-books.ordered .card + .card { margin: 14px 0 0; }
+  .rm-books.ordered .card + .card::before { content: "↓"; left: 24px; top: -27px; }
   .content { padding: 28px 24px; }
   :root { --cols: 3; --card-gap: 16px; }
   .card-grid { gap: 36px var(--card-gap); }
