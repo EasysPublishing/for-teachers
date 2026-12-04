@@ -89,6 +89,11 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 /* ===== 로드맵 ===== */
 .rm-title { font-size: 30px; font-weight: 400; letter-spacing: -.04em; margin-bottom: 20px; word-break: keep-all; }
 .filters.rm-courses { margin-bottom: 20px; }
+/* 분야별 / 언어별 전환 */
+.rm-view { display: flex; margin-bottom: 16px; }
+.rm-view[hidden] { display: none; }
+.rm-view .filter-btn { min-width: 88px; padding: 8px 18px; border-color: var(--color-text); }
+.rm-view .filter-btn.active { background: var(--color-text); border-color: var(--color-text); color: #fff; }
 .rm-panel { background: rgba(255,255,255,0.45); padding: 18px 20px 20px; margin-bottom: 20px; max-width: 986px; }
 .rm-panel h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 .rm-panel h4 { font-size: 14px; font-weight: 700; padding-bottom: 8px; margin-bottom: 24px; border-bottom: 2px solid var(--color-accent); }

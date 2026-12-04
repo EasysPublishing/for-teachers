@@ -290,7 +290,10 @@
   }
 
   // ===== 로드맵 (구성은 data/roadmap.json, 도서 정보·자료 링크는 기존 목록 그대로) =====
-  const rm = { course: 0, track: 0, extraOpen: false };
+  const rm = { view: 'field', course: 0, track: 0, extraOpen: false };
+  const _test = new URLSearchParams(location.search).has('roadmap');
+  // 언어별 보기: data/roadmap.json 의 languagesPublic 이 true 이거나 테스트 주소일 때만 전환 버튼 표시
+  const langOn = !!(roadmap && roadmap.languages && (roadmap.languagesPublic || _test));
 
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -329,12 +332,24 @@
   }
 
   function renderRoadmap() {
-    const course = roadmap.courses[rm.course];
+    const isLang = rm.view === 'lang';
+    const list = isLang ? roadmap.languages : roadmap.courses;
+    const course = list[rm.course];
+    const stageNames = ['입문', '기초 활용', '응용'];
+
+    const $view = document.getElementById('rm-view');
+    $view.hidden = !langOn;
+    $view.innerHTML = '';
+    [['field', '분야별'], ['lang', '언어별']].forEach(([view, label]) => $view.appendChild(choiceButton(label, rm.view === view, () => {
+      if (rm.view === view) return;
+      Object.assign(rm, { view, course: 0, track: 0, extraOpen: false });
+      renderRoadmap();
+    })));
     document.getElementById('rm-title').textContent = `${course.name} 로드맵`;
 
     $filters.innerHTML = '';
     $filters.style.display = '';
-    roadmap.courses.forEach((c, i) => $filters.appendChild(choiceButton(c.name, i === rm.course, () => {
+    list.forEach((c, i) => $filters.appendChild(choiceButton(c.name, i === rm.course, () => {
       Object.assign(rm, { course: i, track: 0, extraOpen: false });
       renderRoadmap();
     })));
@@ -354,10 +369,10 @@
     }
     (course.groups || []).forEach(group => {
       const stages = el('div', 'rm-stages');
-      group.stages.filter(s => s.books.length).forEach(s => {
+      group.stages.filter(s => s.books.length).forEach((s, order) => {
         // 갈래가 달라도 같은 단계는 같은 칸에 오도록 단계 이름으로 위치를 정함
-        const stage = el('div', 'rm-stage rm-col-' + (['입문', '기초 활용', '응용'].indexOf(s.name) + 1));
-        stage.append(el('h4', '', s.name), roadmapBooks(s.books));
+        const stage = el('div', 'rm-stage rm-col-' + ((course.groups.length > 1 ? stageNames.indexOf(s.name) : order) + 1));
+        stage.append(el('h4', '', s.label || s.name), roadmapBooks(s.books));
         stages.appendChild(stage);
       });
       $content.appendChild(panel(group.name, stages));
@@ -385,6 +400,7 @@
     document.getElementById('guide-bar').style.display = series === 'event' ? 'none' : '';
     if (series === 'event') {
       document.getElementById('rm-title').hidden = true;
+      document.getElementById('rm-view').hidden = true;
       $filters.style.display = 'none';
       if ($searchWrap) $searchWrap.style.display = 'none';
       renderEventContent();
@@ -393,6 +409,7 @@
     }
     const isRoadmap = series === 'roadmap';
     document.getElementById('rm-title').hidden = !isRoadmap;
+    if (!isRoadmap) document.getElementById('rm-view').hidden = true;
     $filters.classList.toggle('rm-courses', isRoadmap);
     if (isRoadmap) {
       if ($searchWrap) $searchWrap.style.display = 'none';
@@ -543,7 +560,6 @@
   // 뉴스 페이지 등에서 ?series=doenda 처럼 들어오면 해당 탭으로 시작
   const _qs = new URLSearchParams(location.search).get('series');
   // 로드맵: data/roadmap.json 의 public 이 true 이거나, 테스트 주소(?roadmap=test)일 때만 메뉴 표시
-  const _test = new URLSearchParams(location.search).has('roadmap');
   const roadmapOn = !!(roadmap && (roadmap.public || _test));
   if (roadmapOn) $tabs.querySelector('[data-series="roadmap"]').style.display = '';
   if (roadmapOn && (_test || _qs === 'roadmap')) setSeries('roadmap');
