@@ -315,7 +315,7 @@
       const card = !hidden.has(id) && createCard(id);
       if (!card) return;
       const title = card.querySelector('.card-title');
-      setText(title, (item.optional ? '(선택) ' : '') + books[id].title.replace(/\+/g, '+\u200B'));
+      setText(title, (item.optional ? '(선택) ' : '') + books[id].title.replace(/^(Do it!|된다!)\s*/, '').replace(/\+/g, '+\u200B'));
       list.appendChild(card);
     });
     return list;
