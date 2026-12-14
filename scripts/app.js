@@ -129,8 +129,8 @@
   const _cut = new Date(_now.getFullYear(), _now.getMonth() - 3, _now.getDate());
   const newSinceStr = `${_cut.getFullYear()}-${String(_cut.getMonth() + 1).padStart(2, '0')}-${String(_cut.getDate()).padStart(2, '0')}`;
   const isNewBook = b => !!(b.date && b.date >= newSinceStr);
-  // 출간일이 오늘 이후면 '출간 예정' (출간일이 지나면 저절로 '최신간'으로 바뀜)
-  const isUpcoming = b => !!(b.date && b.date > todayStr);
+  // '출간 알림 링크'가 있고 출간일이 오늘 이후인 책만 '출간 예정' (출간일이 지나거나 링크를 지우면 '최신간'으로 바뀜)
+  const isUpcoming = b => !!(b.notifyUrl && b.date && b.date > todayStr);
 
   // 텍스트 안의 'Do it!'만 .doit(Impact 글꼴)으로 감싸서 표시
   const setText = (el, text) => {
