@@ -38,7 +38,7 @@
         const col = word => head.findIndex(h => h.includes(word));
         const c = { series: col('시리즈'), cat: col('분야'), title: col('도서명'), date: col('출간일'),
                     show: col('노출'), practice: col('실습'), lecture: col('강의'), info: col('판권'),
-                    cover: col('표지이미지'), desc: col('소개'), preview: col('미리보기'), cover3d: col('입체표지'), newCat: col('새분야승인') };
+                    cover: col('표지이미지'), desc: col('소개'), preview: col('미리보기'), cover3d: col('입체표지'), newCat: col('새분야승인'), notify: col('출간알림') };
         if (c.title < 0 || c.practice < 0) continue;
         const get = (r, i) => (i < 0 ? '' : (r[i] || '').trim());
         return rows.map(r => Object.fromEntries(Object.entries(c).map(([k, i]) => [k, get(r, i)])))
@@ -73,6 +73,7 @@
     if (link(r.cover3d)) book.cover3d = r.cover3d;
     if (r.desc) book.description = r.desc;
     if (link(r.preview)) book.previewUrl = r.preview;
+    book.notifyUrl = link(r.notify);
     book.practice = link(r.practice);
     book.lecture = link(r.lecture);
     book.info = link(r.info);
@@ -119,7 +120,8 @@
   const isEnded = e => !!(e.endDate && todayStr >= e.endDate);
 
   // 헤더 '○년 ○월 기준' 표기: 가장 최근에 등록된 도서의 addedAt(없으면 출간일 date) 연·월
-  const _latest = Object.values(books).map(b => b.addedAt || b.date || '').sort().pop();
+  // 출간 예정(오늘 이후) 날짜는 제외
+  const _latest = Object.values(books).map(b => b.addedAt || b.date || '').filter(d => d <= todayStr).sort().pop();
   const _m = /^(\d{4})-(\d{2})/.exec(_latest || '');
   if (_m) document.getElementById('as-of').textContent = `${_m[1]}년 ${Number(_m[2])}월`;
 
@@ -127,6 +129,8 @@
   const _cut = new Date(_now.getFullYear(), _now.getMonth() - 3, _now.getDate());
   const newSinceStr = `${_cut.getFullYear()}-${String(_cut.getMonth() + 1).padStart(2, '0')}-${String(_cut.getDate()).padStart(2, '0')}`;
   const isNewBook = b => !!(b.date && b.date >= newSinceStr);
+  // 출간일이 오늘 이후면 '출간 예정' (출간일이 지나면 저절로 '최신간'으로 바뀜)
+  const isUpcoming = b => !!(b.date && b.date > todayStr);
 
   // 텍스트 안의 'Do it!'만 .doit(Impact 글꼴)으로 감싸서 표시
   const setText = (el, text) => {
@@ -164,8 +168,9 @@
     card.append(img, title);
     if (isNewBook(book)) {
       const badge = document.createElement('span');
-      badge.className = 'badge-new';
-      badge.textContent = '최신간';
+      const soon = isUpcoming(book);
+      badge.className = soon ? 'badge-new badge-soon' : 'badge-new';
+      badge.textContent = soon ? '출간 예정' : '최신간';
       card.append(badge);
     }
     card.addEventListener('click', () => openModal(book));
@@ -511,6 +516,10 @@
       btn.classList.toggle('disabled', !url);
       if (url) btn.href = url; else btn.removeAttribute('href');
     };
+    // 출간 소식 알림: 링크가 있는 책(출간 예정 도서)만 보임
+    const $nt = document.getElementById('btn-notify');
+    $nt.style.display = book.notifyUrl ? '' : 'none';
+    if (book.notifyUrl) $nt.href = book.notifyUrl;
     // 본문 미리보기: 링크가 없는 책은 버튼을 숨김
     const $pv = document.getElementById('btn-preview');
     $pv.style.display = book.previewUrl ? '' : 'none';
