@@ -497,6 +497,7 @@
   // 자료 버튼 왼쪽의 다운로드 아이콘
   const DOWNLOAD_ICON = '<svg class="icon-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>';
 
+  const SAMPLE_URL = 'https://www.easyspub.co.kr/72_Menu/BoardWrite/PUB';
   function openModal(book) {
     setText(document.getElementById('modal-title'), book.title);
     // 입체 표지: 표지 이미지가 없는 책은 영역을 숨김
@@ -520,6 +521,11 @@
     const $nt = document.getElementById('btn-notify');
     $nt.style.display = book.notifyUrl ? '' : 'none';
     if (book.notifyUrl) $nt.href = book.notifyUrl;
+    // 견본 도서 신청: 출간 전(출간일이 오늘 이후)에는 '(준비 중)'으로 막아 둠
+    const $sm = document.getElementById('btn-sample'), soon = isUpcoming(book);
+    $sm.lastChild.textContent = soon ? '견본 도서 신청 (준비 중)' : '견본 도서 신청';
+    $sm.classList.toggle('disabled', soon);
+    if (soon) $sm.removeAttribute('href'); else $sm.href = SAMPLE_URL;
     // 본문 미리보기: 링크가 없는 책은 버튼을 숨김
     const $pv = document.getElementById('btn-preview');
     $pv.style.display = book.previewUrl ? '' : 'none';
