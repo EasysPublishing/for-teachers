@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&display=swap">
-<link rel="stylesheet" href="styles/main.css?v=20261204zn">
+<link rel="stylesheet" href="styles/main.css?v=20261214b">
 </head>
 <body>
 <div class="layout">
@@ -27,7 +27,7 @@
 <div class="side-guide">
   <div class="side-guide-box">
     <strong>이용 안내</strong>
-    <p>도서 표지를 클릭하면 강의·실습 자료를 내려받을 수 있습니다.</p>
+    <p>도서 표지를 클릭하면 본문 미리보기, 견본 도서 신청, 강의·실습 자료 내려받기를 이용할 수 있습니다.</p>
   </div>
 </div>
 
@@ -39,7 +39,7 @@
   <button class="series-btn" data-series="roadmap" style="display:none">교재 로드맵</button>
   <a class="series-btn" href="https://it-book-catalog.easyspub.co.kr/news/" target="_blank" rel="noopener" style="text-decoration:none;display:none">뉴스</a>
   <button class="series-btn series-btn-event" data-series="event" style="display:none">이벤트</button>
-  <a class="series-btn" href="https://www.easyspub.co.kr/72_Menu/BoardWrite/PUB" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">샘플 도서 요청</a>
+  <a class="series-btn" href="https://www.easyspub.co.kr/72_Menu/BoardWrite/PUB" target="_blank" style="text-decoration:none;display:inline-flex;align-items:center">견본 도서 요청</a>
 </div>
 
 <!-- 문의처 (PC: 사이드바 맨 아래, 모바일: 화면 맨 아래) -->
@@ -79,8 +79,12 @@
 <div id="modal-overlay">
   <div id="modal-box">
     <button type="button" class="modal-x" id="modal-close" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+    <div class="modal-cover" id="modal-cover"><div class="book"><img id="modal-cover-img" alt=""></div></div>
     <h3 id="modal-title"></h3>
     <p id="modal-desc"></p>
+    <a id="btn-preview" class="store-btn primary" target="_blank" rel="noopener"><svg class="icon-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>본문 미리보기</a>
+    <a id="btn-sample" class="store-btn primary" href="https://www.easyspub.co.kr/72_Menu/BoardWrite/PUB" target="_blank" rel="noopener"><svg class="icon-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>견본 도서 신청</a>
+    <p class="modal-section">관련 자료</p>
     <a id="btn-practice" class="store-btn" target="_blank" rel="noopener"></a>
     <a id="btn-lecture" class="store-btn" target="_blank" rel="noopener"></a>
     <a id="btn-info" class="store-btn" target="_blank" rel="noopener"></a>
@@ -102,6 +106,6 @@
 <!-- 맨 위로 -->
 <button type="button" id="back-to-top" aria-label="맨 위로 이동">↑ Top</button>
 
-<script src="scripts/app.js?v=20261204l"></script>
+<script src="scripts/app.js?v=20261214b"></script>
 </body>
 </html>

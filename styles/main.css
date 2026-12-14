@@ -169,7 +169,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 #modal-box { background: var(--color-surface); border: 1px solid var(--color-text); border-radius: 0;
               padding: 28px 32px; min-width: 300px; max-width: 440px; width: 90%; box-shadow: none; position: relative;
               max-height: 86vh; overflow-y: auto; }
-#modal-box h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; margin-bottom: 14px; line-height: 1.25; padding-right: 28px; }
+#modal-box h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; margin-bottom: 14px; line-height: 1.25; padding-right: 28px; word-break: keep-all; overflow-wrap: break-word; }
 #modal-desc { font-size: 14px; line-height: 1.65; color: var(--color-text-muted);
               margin-bottom: 20px; white-space: pre-line;
               max-height: 38vh; overflow-y: auto; }
@@ -183,6 +183,34 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 @media (max-width: 360px) { #modal-box .store-btn { padding-left: calc(50% - 84px); gap: 8px; } }
 .icon-download { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2;
                   stroke-linecap: round; stroke-linejoin: round; }
+/* 강조 버튼(본문 미리보기·견본 도서 신청): 색을 채워 다운로드 버튼과 구분 */
+.store-btn.primary { background: #ece4d3; color: var(--color-text); }
+.store-btn.primary:hover { background: #e0d6c0; color: var(--color-text); }
+/* 도서 자료 창 상단의 입체 표지: 평면 표지 이미지를 살짝 돌리고 책등·그림자를 더해 입체처럼 보이게 함 */
+.modal-cover { display: flex; justify-content: center; margin: 6px 0 22px; perspective: 800px; }
+.modal-cover .book { position: relative; transform-style: preserve-3d; transform: rotateY(-24deg); }
+.modal-cover img { display: block; height: 150px; width: auto; max-width: 120px; object-fit: contain; border-radius: 1px 3px 3px 1px;
+                   box-shadow: 10px 8px 16px rgba(30,42,36,.28); }
+.modal-cover .book::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; border-radius: 1px 0 0 1px;
+                             background: linear-gradient(90deg, rgba(0,0,0,.30), rgba(255,255,255,.28) 45%, rgba(0,0,0,0)); }
+/* 진짜 입체 표지: 돌리기·책등 효과 없이 그대로. JPG의 흰 배경은 창 바탕에 녹아들게 함 */
+.modal-cover.real .book { transform: none; }
+.modal-cover.real .book::before { display: none; }
+.modal-cover.real img { height: 280px; max-width: 260px; box-shadow: none; border-radius: 0; mix-blend-mode: multiply; }
+@media (max-height: 760px) { .modal-cover.real img { height: 230px; } }
+/* 휴대폰: 창이 길어지지 않도록 표지·글자·간격을 줄임 */
+@media (max-width: 480px) {
+  #modal-box { padding: 22px 20px; }
+  .modal-cover { margin: 2px 0 14px; }
+  .modal-cover img { height: 104px; }
+  .modal-cover.real img { height: 210px; }
+  #modal-box h3 { font-size: 20px; margin-bottom: 10px; }
+  #modal-desc { font-size: 13px; line-height: 1.55; margin-bottom: 14px; max-height: 26vh; }
+  #modal-box .store-btn { padding: 9px 16px; margin-bottom: 7px; }
+  .modal-section { margin: 14px 0 8px; }
+}
+.modal-section { font-size: 13px; font-weight: 600; color: var(--color-text-muted); margin: 20px 0 10px; }
+#modal-box .store-btn { margin-bottom: 8px; }
 .store-btn.preview { margin-top: 4px; border-style: dashed; }
 .store-btn.preview:hover { border-style: solid; }
 .store-btn.disabled { color: #a3a7a3; border-color: var(--color-border-light); cursor: default; pointer-events: none; }

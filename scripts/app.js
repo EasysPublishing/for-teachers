@@ -38,7 +38,7 @@
         const col = word => head.findIndex(h => h.includes(word));
         const c = { series: col('시리즈'), cat: col('분야'), title: col('도서명'), date: col('출간일'),
                     show: col('노출'), practice: col('실습'), lecture: col('강의'), info: col('판권'),
-                    cover: col('표지이미지'), desc: col('소개'), newCat: col('새분야승인') };
+                    cover: col('표지이미지'), desc: col('소개'), preview: col('미리보기'), cover3d: col('입체표지'), newCat: col('새분야승인') };
         if (c.title < 0 || c.practice < 0) continue;
         const get = (r, i) => (i < 0 ? '' : (r[i] || '').trim());
         return rows.map(r => Object.fromEntries(Object.entries(c).map(([k, i]) => [k, get(r, i)])))
@@ -70,7 +70,9 @@
     const book = books[id];
     if (r.date) book.date = toDate(r.date);
     if (link(r.cover)) book.cover = r.cover;
+    if (link(r.cover3d)) book.cover3d = r.cover3d;
     if (r.desc) book.description = r.desc;
+    if (link(r.preview)) book.previewUrl = r.preview;
     book.practice = link(r.practice);
     book.lecture = link(r.lecture);
     book.info = link(r.info);
@@ -492,6 +494,13 @@
 
   function openModal(book) {
     setText(document.getElementById('modal-title'), book.title);
+    // 입체 표지: 표지 이미지가 없는 책은 영역을 숨김
+    const $cv = document.getElementById('modal-cover'), $cvImg = document.getElementById('modal-cover-img');
+    // 출판사 홈페이지의 입체 표지가 있으면 그대로 보여주고, 없으면 평면 표지를 입체처럼 보이게 함
+    $cv.classList.toggle('real', !!book.cover3d);
+    $cv.style.display = (book.cover3d || book.cover) ? '' : 'none';
+    $cvImg.src = book.cover3d || book.cover || '';
+    $cvImg.alt = book.title;
     const $desc = document.getElementById('modal-desc');
     if (book.description) { setText($desc, book.description); $desc.style.display = ''; }
     else { $desc.textContent = ''; $desc.style.display = 'none'; }
@@ -502,10 +511,17 @@
       btn.classList.toggle('disabled', !url);
       if (url) btn.href = url; else btn.removeAttribute('href');
     };
+    // 본문 미리보기: 링크가 없는 책은 버튼을 숨김
+    const $pv = document.getElementById('btn-preview');
+    $pv.style.display = book.previewUrl ? '' : 'none';
+    if (book.previewUrl) $pv.href = book.previewUrl;
     setBtn('btn-practice', '실습 자료', book.practice);
     setBtn('btn-lecture', '강의 자료', book.lecture);
     setBtn('btn-info', '판권/목차/표지', book.info);
     $overlay.classList.add('open');
+    // 창을 열 때마다 스크롤을 맨 위로
+    document.getElementById('modal-box').scrollTop = 0;
+    document.getElementById('modal-desc').scrollTop = 0;
   }
   function closeModal() { $overlay.classList.remove('open'); }
   $overlay.addEventListener('click', e => { if (e.target === $overlay) closeModal(); });
